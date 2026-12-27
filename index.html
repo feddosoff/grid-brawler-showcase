@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Brawler — Tactical 6×6 Beat 'em Up (Showcase)</title>
+  <style>
+    :root { --bg: #0f1117; --card: #181c26; --text: #edf2f7; --muted: #a0aec0; --accent: #f6ad55; --border: #2d3748; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(246,173,85,.14); color: var(--accent); border: 1px solid rgba(246,173,85,.35); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 10px; letter-spacing: -.02em; }
+    .sub { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 28px 0 36px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 36px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .note { border-left: 3px solid var(--accent); padding: 10px 16px; background: rgba(255,255,255,.03); border-radius: 0 8px 8px 0; color: var(--muted); font-size: 14px; margin: 24px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">Godot 4.8 · Typed GDScript · Closed-Source Showcase</span>
+    <h1>Grid Brawler</h1>
+    <p class="sub">A turn-based tactical puzzle-brawler on a 6×6 dungeon board — uppercuts, momentum transfers, spring traps, exploding barrels, pit kills, and 100% deterministic chain-reaction previews.</p>
+
+    <section class="grid">
+      <figure>
+        <img src="screens/planning.png" alt="Tactical trap placement phase">
+        <figcaption>Planning phase: place spring traps, bear traps, and barrels before combat begins.</figcaption>
+      </figure>
+      <figure>
+        <img src="screens/uppercut-preview.png" alt="Exact arc and KO preview">
+        <figcaption>Deterministic preview: exact chain-reaction arc, barrel trigger, and KO forecast before clicking.</figcaption>
+      </figure>
+      <figure>
+        <img src="screens/blast.png" alt="Barrel blast chain reaction">
+        <figcaption>FIFO impulse queue: damage resolves first, then deaths, then radial knockback.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Pure Simulation Layer</h3>
+        <p><code>sim/</code> uses <code>RefCounted</code> data objects with zero scene-tree nodes, decoupled completely from rendering and animations.</p>
+      </div>
+      <div class="card">
+        <h3>Exact Preview Parity</h3>
+        <p><code>simulate_preview()</code> and <code>execute()</code> share one FIFO impulse resolver — previews never desync from actual turns.</p>
+      </div>
+      <div class="card">
+        <h3>Data-Driven Design</h3>
+        <p>All unit weights, HP, ranges, AP costs, and damage tables live in typed Godot <code>.tres</code> resources.</p>
+      </div>
+      <div class="card">
+        <h3>Headless Test Suite</h3>
+        <p>~45 simulation tests / 435 assertions plus automated tutorial, sound-sync, and pacing checks.</p>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Source code is private</strong> (commercial release planned). This page is a public engineering showcase &amp; presskit created by <strong>Fedor Filippov</strong> — zero game source files, configs, or binaries are distributed here.
+    </div>
+
+    <footer>
+      <span>Built with Godot 4.8 · CC0/CC-BY third-party prototype assets credited in-game</span>
+      <span><a href="https://github.com/feddosoff">github.com/feddosoff</a> · <a href="mailto:uxim1337@gmail.com">uxim1337@gmail.com</a></span>
+    </footer>
+  </main>
+</body>
+</html>
